@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оптовые поставки топлива — Сибирь и ДФО</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #718096;
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #718096;
+            margin-top: 4px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #48bb78;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Оптовые поставки топлива</h1>
+        <p class="subtitle">Сибирь и ДФО • От 60 тонн • Ж/Д и автодоставка</p>
+
+        <form id="fuelForm">
+            <!-- Вид топлива -->
+            <div class="form-group">
+                <label>Вид топлива *</label>
+                <div class="radio-group">
+                    <label class="radio-item">
+                        <input type="radio" name="fuelType" value="ДТ-Лето" required>
+                        <span>ДТ (Лето)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="fuelType" value="ДТ-Межсезонье">
+                        <span>ДТ (Межсезонье)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="fuelType" value="ДТ-Зима">
+                        <span>ДТ (Зима)</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="fuelType" value="АИ-92">
+                        <span>АИ-92</span>
+                    </label>
+                    <label class="radio-item">
+                        <input type="radio" name="fuelType" value="АИ-95">
+                        <span>АИ-95</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Объем -->
+            <div class="form-group">
+                <label for="volume">Объем поставки *</label>
+                <select id="volume" name="volume" required>
+                    <option value="">Выберите объем</option>
+                    <option value="60">60 тонн (1 цистерна)</option>
+                    <option value="120">120 тонн (2 цистерны)</option>
+                    <option value="240">240 тонн (4 цистерны)</option>
+                    <option value="500+">От 500 тонн (состав)</option>
+                    <option value="custom">Свое значение</option>
+                </select>
+            </div>
+
+            <!-- График -->
+            <div class="form-group">
+                <label for="schedule">График поставок *</label>
+                <select id="schedule" name="schedule" required>
+                    <option value="">Выберите график</option>
+                    <option value="Разовая">Разовая поставка</option>
+                    <option value="1 раз в месяц">1 раз в месяц</option>
+                    <option value="2-3 раза в месяц">2-3 раза в месяц</option>
+                    <option value="Еженедельно">Еженедельно</option>
+                </select>
+            </div>
+
+            <!-- Станция -->
+            <div class="form-group">
+                <label for="station">Станция назначения *</label>
+                <input type="text" id="station" name="station" placeholder="Код ЕСР или название (например, ст. Иркутск-Сортировочный)" required>
+                <p class="hint">Если не знаете код ЕСР — укажите название станции, мы пробьем сами</p>
+            </div>
+
+            <!-- ИНН -->
+            <div class="form-group">
+                <label for="inn">ИНН компании *</label>
+                <input type="text" id="inn" name="inn" placeholder="10 или 12 цифр" maxlength="12" required pattern="[0-9]{10}|[0-9]{12}">
+                <p class="hint">Для быстрой проверки компании и подготовки договора</p>
+            </div>
+
+            <!-- Контактное лицо -->
+            <div class="form-group">
+                <label for="contactName">Контактное лицо *</label>
+                <input type="text" id="contactName" name="contactName" placeholder="Имя Фамилия" required>
+            </div>
+
+            <!-- Телефон/Мессенджер -->
+            <div class="form-group">
+                <label for="phone">Телефон / МАХ </label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67 или @username" required>
+            </div>
+
+            <!-- Комментарий -->
+            <div class="form-group">
+                <label for="comment">Комментарий</label>
+                <textarea id="comment" name="comment" placeholder="Требования к паспорту качества, особые условия приемки, наличие подъездных путей и т.д."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Получить расчет за 15 минут</button>
+
+            <div class="success-message" id="successMessage">
+                ✓ Заявка отправлена! Мы свяжемся с вами в течение 15 минут.
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('fuelForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Собираем данные формы
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Здесь можно добавить отправку на сервер
+            // Например, отправка в Telegram бота или на email
+            
+            console.log('Данные заявки:', data);
+            
+            // Показываем сообщение об успехе
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Очищаем форму
+            this.reset();
+            
+            // Скрываем сообщение через 5 секунд
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        });
+
+        // Валидация ИНН
+        document.getElementById('inn').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+</html>
